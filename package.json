@@ -1,0 +1,89 @@
+
+{
+  "name": "open-python-debugger",
+  "displayName": "Open Python Debugger",
+  "description": "An independent Python debugger extension using debugpy.",
+  "version": "0.1.0",
+  "publisher": "community",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.143.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onDebug"
+  ],
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc --watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/vscode": "^1.150.0",
+    "typescript": "^7.1.0"
+  },
+  "contributes": {
+    "debuggers": [
+      {
+        "type": "open-python",
+        "label": "Python (Open Debugger)",
+        "languages": [
+          "python"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Python script to debug."
+              },
+              "python": {
+                "type": "string",
+                "description": "Python interpreter path."
+              },
+              "args": {
+                "type": "array",
+                "default": []
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "justMyCode": {
+                "type": "boolean",
+                "default": true
+              },
+              "module": {
+                "type": "string",
+                "description": "Python module to launch (equivalent to python -m)."
+              },
+              "env": {
+                "type": "object",
+                "description": "Environment variables passed to the debugged process.",
+                "additionalProperties": {
+                    "type": ["string", "null"]
+                }
+              },
+              "envFile": {
+                "type": "string",
+                "description": "Path to a .env file containing environment variables."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "open-python",
+            "request": "launch",
+            "name": "Python: Current File",
+            "program": "${file}"
+          }
+        ]
+      }
+    ]
+  }
+}
